@@ -14,6 +14,9 @@
 #   FC 15: Write Multiple Coils       10, 11, and 12
 #   FC 16: Write Multiple Registers   10, 11, and 12
 #
+# FC 5 and FC 6 need Chip Revision 1 (December 2026) or later: see register 5,
+# CFG_CHIP_REV. Older chips give RES_STATUS = 6 (REQ_FC Error).
+#
 # Hardware: Raspberry Pi + Kappa4320Rasp, with this jumper:
 #   I2C Speed Selector: 100 kHz.
 #

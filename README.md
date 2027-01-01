@@ -15,7 +15,9 @@ The main loop runs one example of each Function Code, one after the other, and p
 | [FC 15](#fc-15-write-multiple-coils) | Write Multiple Coils | Writes coils 10, 11, and 12 |
 | [FC 16](#fc-16-write-multiple-registers) | Write Multiple Registers | Writes holding registers 10, 11, and 12 |
 
-No INACKS library is needed, only the standard Python `smbus2` library.
+FC 5 and FC 6 need **Chip Revision 1** (December 2026) or later. To know the revision of your chip, read its register 5 (`CFG_CHIP_REV`). With an older chip, these two examples print `RES_STATUS = 6 (REQ_FC Error)`.
+
+No INACKS library is needed, only the Python library `smbus2`.
 
 ---
 
@@ -65,6 +67,10 @@ Jumper of the Kappa4320Rasp:
 
 - **I2C Speed Selector:** 100 kHz
 
+Set the jumper before you power the board. Connect the Modbus Slave to one of the two RJ45 connectors: pin 5 is A, pin 4 is B and pin 8 is Common. These connectors are for RS485 only, do not connect them to an Ethernet network.
+
+The write examples change coils 10 to 12 and holding registers 10 to 12 of the Slave. Check what they do before you use a real device.
+
 ---
 
 ## How to Test It
@@ -93,7 +99,7 @@ Jumper of the Kappa4320Rasp:
    python3 ISXMPL4320ex8.py
    ```
 
-   This is the output of one example:
+   This is the output of the FC 3 example. In the first pass it prints the values that your Slave has; then the FC 16 example writes 500, 600 and 700, and the next passes read them:
 
    ```
    FC3: Read Holding Registers
@@ -103,7 +109,9 @@ Jumper of the Kappa4320Rasp:
    Holding Register 12 = 700
    ```
 
-If something is wrong, the example prints the reason. For example, `RES_STATUS = 3` means that the Modbus Slave did not answer.
+If something is wrong, the example prints the reason. For example, `RES_STATUS = 3` means that the Modbus Slave did not answer: check the wiring and the settings of the Slave.
+
+If Python stops with `FileNotFoundError`, the I2C of the Raspberry Pi is not enabled. If it stops with `OSError: [Errno 121] Remote I/O error`, the IS4320 does not answer on the I2C: check that the board is well plugged in and that its I2C Speed Selector is at 100 kHz.
 
 ---
 
@@ -147,6 +155,6 @@ Each drawing shows the registers that the Raspberry Pi writes and reads, and the
 
 ## More Info
 
-- [IS4320, I2C Modbus RTU Master chip](https://www.inacks.com/is4320)
-- [Kappa4320Rasp, evaluation board for Raspberry Pi](https://www.inacks.com/kappa4320rasp)
+- [IS4320 product page](https://www.inacks.com/is4320): datasheet (ISDOC141) and purchase
+- [Kappa4320Rasp product page](https://www.inacks.com/kappa4320rasp): evaluation board and purchase
 - [INACKS website](https://www.inacks.com)
